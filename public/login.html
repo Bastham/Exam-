@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamProctor — Login</title>
+  <meta name="description" content="Integrity-first online exam portal. Login to access your exam or invigilator dashboard." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page-center">
+    <div class="card card-sm">
+      <!-- Logo -->
+      <div class="text-center mb-2">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🛡️</div>
+        <h1 style="font-size:1.5rem; margin-bottom:0.25rem;">ExamProctor</h1>
+        <p style="font-size:0.85rem;">Integrity-First Online Examination Platform</p>
+      </div>
+
+      <!-- Error/Success Alerts -->
+      <div id="alert" class="alert"></div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login-btn" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="tab-login" class="tab-content active">
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+            Login
+          </button>
+        </form>
+        <p class="text-center mt-2 text-muted">Don't have an account? <a href="#" onclick="switchTab('register')" class="text-accent" style="text-decoration:none;">Register here</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="tab-register" class="tab-content">
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="John Doe" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password <span class="text-muted">(min 6 chars)</span></label>
+            <input type="password" id="reg-password" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="reg-role">I am a...</label>
+            <select id="reg-role">
+              <option value="student">Student</option>
+              <option value="invigilator">Invigilator / Teacher</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+            Create Account
+          </button>
+        </form>
+        <p class="text-center mt-2 text-muted">Already have an account? <a href="#" onclick="switchTab('login')" class="text-accent" style="text-decoration:none;">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

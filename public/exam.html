@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamProctor — Active Exam</title>
+  <meta name="description" content="Online examination in progress. All browser activity is monitored." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Violation Toast Notification -->
+  <div id="violation-toast">⚠️ <span id="toast-msg">Violation detected</span></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">🛡️ ExamProctor</div>
+    <div class="navbar-actions">
+      <span id="student-name" class="text-muted" style="font-size:0.9rem;"></span>
+      <span id="exam-title-nav" style="font-size:0.85rem; color:var(--text-muted);"></span>
+    </div>
+  </nav>
+
+  <!-- Fullscreen overlay prompt -->
+  <div id="fullscreen-prompt" style="
+    display:none; position:fixed; inset:0; background:rgba(13,17,23,0.97);
+    z-index:9000; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
+    text-align:center; padding:2rem;">
+    <div style="font-size:3rem;">🔒</div>
+    <h2>Fullscreen Required</h2>
+    <p>This exam must be taken in fullscreen mode to ensure integrity.</p>
+    <button class="btn btn-primary" id="enter-fullscreen-btn">Enter Fullscreen &amp; Start Exam</button>
+  </div>
+
+  <!-- Loading state -->
+  <div id="loading-state" style="display:flex; align-items:center; justify-content:center; min-height:80vh;">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="mt-2 text-muted">Loading your exam...</p>
+    </div>
+  </div>
+
+  <!-- Exam Content -->
+  <div id="exam-content" style="display:none;">
+    <div class="exam-layout">
+      <!-- Questions Column -->
+      <div id="questions-col">
+        <!-- Questions injected here by exam.js -->
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Timer -->
+        <div class="timer-card">
+          <div class="text-muted mb-1" style="font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">Time Remaining</div>
+          <div class="timer-display" id="timer">30:00</div>
+        </div>
+
+        <!-- Violation Counter -->
+        <div class="violation-counter">
+          <div class="text-muted mb-1" style="font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.75rem;">🔍 Activity Monitor</div>
+          <div class="violation-item"><span>Tab switches</span><span class="violation-count-num" id="cnt-tab_switch">0</span></div>
+          <div class="violation-item"><span>Window blur</span><span class="violation-count-num" id="cnt-window_blur">0</span></div>
+          <div class="violation-item"><span>Window resize</span><span class="violation-count-num" id="cnt-window_resize">0</span></div>
+          <div class="violation-item"><span>Right clicks</span><span class="violation-count-num" id="cnt-right_click">0</span></div>
+          <div class="violation-item"><span>Copy/Cut/Paste</span><span class="violation-count-num" id="cnt-copy">0</span></div>
+          <div class="violation-item"><span>DevTools</span><span class="violation-count-num" id="cnt-devtools_open">0</span></div>
+          <div class="violation-item"><span>Fullscreen exit</span><span class="violation-count-num" id="cnt-fullscreen_exit">0</span></div>
+          <div class="violation-item"><span>Mouse leave</span><span class="violation-count-num" id="cnt-mouse_leave">0</span></div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-2">
+          <button class="btn btn-danger btn-full" id="submit-btn" onclick="submitExam()">
+            Submit Exam
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirm Dialog -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>Confirm Submission</h3>
+        <button class="close-btn" onclick="closeConfirm()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg">Are you sure you want to submit? You cannot change your answers after this.</p>
+        <div class="flex-between mt-3" style="gap:1rem;">
+          <button class="btn btn-outline btn-full" onclick="closeConfirm()" id="cancel-submit-btn">Cancel</button>
+          <button class="btn btn-danger btn-full" onclick="confirmSubmit()" id="confirm-submit-btn">Submit Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/exam.js"></script>
+</body>
+</html>
