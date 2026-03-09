@@ -7,33 +7,30 @@
     <title>ExamProctor — Invigilator Dashboard</title>
     <meta name="description"
         content="Invigilator dashboard — view all submitted exam sessions and student credibility reports." />
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/style.css" />
 </head>
 
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="navbar-brand">🛡️ ExamProctor <span
                 style="font-size:0.75rem; color:var(--text-muted); margin-left:0.5rem; font-weight:400;">Invigilator
                 Dashboard</span></div>
         <div class="navbar-actions">
             <span id="inv-name" class="text-muted" style="font-size:0.9rem;"></span>
+            <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
             <button class="btn btn-outline" onclick="logout()"
                 style="font-size:0.85rem; padding:0.4rem 0.9rem;">Logout</button>
         </div>
     </nav>
 
     <div class="dashboard-main">
-        <!-- Loading -->
         <div id="dash-loading" style="padding:4rem 0;">
             <div class="spinner"></div>
             <p class="text-center mt-2 text-muted">Loading sessions...</p>
         </div>
 
-        <!-- Dashboard Content -->
         <div id="dash-content" style="display:none;">
-
-            <!-- Summary Stats -->
             <div class="stats-row" id="summary-stats">
                 <div class="stat-card">
                     <div class="stat-icon">📋</div>
@@ -66,19 +63,16 @@
                 </div>
             </div>
 
-            <!-- Sessions Table -->
             <div class="panel">
                 <div class="panel-header">
                     <h3>📋 All Submissions</h3>
                     <button class="btn btn-outline" onclick="loadSessions()"
                         style="font-size:0.82rem; padding:0.35rem 0.8rem;">🔄 Refresh</button>
                 </div>
-
                 <div id="no-sessions" class="text-center" style="display:none; padding:3rem;">
                     <div style="font-size:2.5rem; margin-bottom:1rem;">📭</div>
                     <p>No exam submissions yet. Waiting for students...</p>
                 </div>
-
                 <div class="table-wrap" id="sessions-table-wrap">
                     <table>
                         <thead>
@@ -99,7 +93,6 @@
             </div>
         </div>
 
-        <!-- Error -->
         <div id="dash-error" style="display:none; padding:4rem 2rem; text-align:center;">
             <div style="font-size:3rem; margin-bottom:1rem;">😕</div>
             <h2>Could not load dashboard</h2>
@@ -108,7 +101,6 @@
         </div>
     </div>
 
-    <!-- Session Detail Modal -->
     <div class="modal-overlay" id="detail-modal">
         <div class="modal-box">
             <div class="modal-head">

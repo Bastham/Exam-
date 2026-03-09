@@ -155,7 +155,11 @@ const SEVERITY_LABELS = {
   devtools_open:       { label: 'DevTools Opened',     sev: 'high' },
   fullscreen_exit:     { label: 'Fullscreen Exit',     sev: 'medium' },
   mouse_leave:         { label: 'Mouse Left Window',   sev: 'low' },
-  clipboard_copy:      { label: 'Clipboard Copy',      sev: 'medium' }
+  clipboard_copy:      { label: 'Clipboard Copy',      sev: 'medium' },
+  face_not_detected:   { label: '👁 No Face Detected',  sev: 'high' },
+  multiple_faces:      { label: '👥 Multiple Faces',    sev: 'high' },
+  face_looking_away:   { label: '👀 Looking Away',      sev: 'medium' },
+  face_left_frame:     { label: '🚶 Left Camera Frame', sev: 'high' }
 };
 
 function severityBadge(sev) {

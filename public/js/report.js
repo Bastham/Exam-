@@ -30,7 +30,11 @@ const SEVERITY_LABELS = {
   devtools_open:       { label: 'DevTools Opened',       sev: 'high' },
   fullscreen_exit:     { label: 'Fullscreen Exit',       sev: 'medium' },
   mouse_leave:         { label: 'Mouse Left Window',     sev: 'low' },
-  clipboard_copy:      { label: 'Clipboard Copy',        sev: 'medium' }
+  clipboard_copy:      { label: 'Clipboard Copy',        sev: 'medium' },
+  face_not_detected:   { label: '👁 No Face Detected',    sev: 'high' },
+  multiple_faces:      { label: '👥 Multiple Faces',      sev: 'high' },
+  face_looking_away:   { label: '👀 Looking Away',        sev: 'medium' },
+  face_left_frame:     { label: '🚶 Left Camera Frame',   sev: 'high' }
 };
 
 function severityBadge(sev) {
@@ -139,6 +143,9 @@ async function loadReport() {
       }).join('');
     }
 
+    // ── Violation Timeline Heatmap ──────────────────────────────────────────
+    renderHeatmap(violations, session.startTime, session.endTime);
+
     hide('report-loading');
     show('report-content');
   } catch (err) {
@@ -146,6 +153,82 @@ async function loadReport() {
     show('report-error');
     document.getElementById('report-error-msg').textContent = err.message;
   }
+}
+
+// ── Violation Timeline Heatmap ─────────────────────────────────────────────
+function renderHeatmap(violations, startIso, endIso) {
+  const container = document.getElementById('heatmap-container');
+  const subtitle  = document.getElementById('heatmap-subtitle');
+
+  if (!violations || violations.length === 0) {
+    container.innerHTML = '<div class="heatmap-empty">✅ No violations to display on the timeline.</div>';
+    subtitle.textContent = '';
+    return;
+  }
+
+  const start = new Date(startIso);
+  const end   = new Date(endIso);
+  const totalMs = end - start;
+  const totalMins = Math.max(1, Math.ceil(totalMs / 60000));
+  subtitle.textContent = `${totalMins} minute(s) · ${violations.length} event(s)`;
+
+  // Bucket violations into per-minute slots
+  const buckets = new Array(totalMins).fill(0);
+  const bucketTypes = Array.from({ length: totalMins }, () => []);
+
+  violations.forEach(v => {
+    const vTime = new Date(v.timestamp);
+    const minIdx = Math.min(Math.floor((vTime - start) / 60000), totalMins - 1);
+    if (minIdx >= 0) {
+      buckets[minIdx]++;
+      const info = SEVERITY_LABELS[v.type] || { label: v.type };
+      bucketTypes[minIdx].push(info.label);
+    }
+  });
+
+  const maxCount = Math.max(...buckets, 1);
+
+  // Generate columns
+  const cols = buckets.map((count, i) => {
+    const heightPct = count === 0 ? 8 : Math.max(15, (count / maxCount) * 100);
+    const ratio = count / maxCount;
+
+    // Color: green → yellow → red
+    let color;
+    if (count === 0) {
+      color = 'var(--success, #3fb950)';
+    } else if (ratio <= 0.5) {
+      color = 'var(--warning, #d29922)';
+    } else {
+      color = 'var(--danger, #f85149)';
+    }
+
+    const types = bucketTypes[i];
+    const uniqueTypes = [...new Set(types)];
+    const tooltipContent = count === 0
+      ? `Min ${i + 1}: Clean ✓`
+      : `Min ${i + 1}: ${count} violation${count > 1 ? 's' : ''}<br/>${uniqueTypes.join(', ')}`;
+
+    return `<div class="hm-col" style="height:${heightPct}%;background:${color};opacity:${count===0?0.35:0.6+ratio*0.4};">
+      <div class="hm-tooltip">${tooltipContent}</div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="heatmap-wrap">
+      <div class="heatmap-label-row">
+        <span>Minute 1</span>
+        <span>Minute ${totalMins}</span>
+      </div>
+      <div class="heatmap-bar">${cols}</div>
+      <div class="heatmap-legend">
+        <span>Clean</span>
+        <div class="hm-grad"></div>
+        <span>High activity</span>
+        <span style="margin-left:auto;">Each column = 1 minute</span>
+      </div>
+    </div>
+  `;
 }
 
 loadReport();

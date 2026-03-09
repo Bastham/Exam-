@@ -21,8 +21,17 @@ app.use('/api/exam', require('./routes/exam'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 
 // ── Frontend catch-all (SPA-style fallback) ───────────────────────────────────
+// app.get('*', (req, res) => {
+//   res.sendFile(path.join(__dirname, 'public', 'login.html'));
+// });
+// AFTER
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'login.html'));
+  const htmlPages = ['dashboard', 'exam', 'login', 'report', 'preexam'];
+  const reqPage = req.path.replace('/', '').replace('.html', '');
+  if (htmlPages.includes(reqPage)) {
+    return res.sendFile(path.join(__dirname, 'public', `${reqPage}.html`));
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // ── Global error handler ──────────────────────────────────────────────────────

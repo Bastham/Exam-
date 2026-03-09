@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Individual violation event
 const violationSchema = new mongoose.Schema({
   type: {
     type: String,
@@ -17,32 +16,28 @@ const violationSchema = new mongoose.Schema({
       'devtools_open',
       'fullscreen_exit',
       'mouse_leave',
-      'clipboard_copy'
+      'clipboard_copy',
+      // ── Face detection ──
+      'face_not_detected',
+      'multiple_faces',
+      'face_looking_away',
+      'face_left_frame'
     ]
   },
   timestamp: { type: Date, required: true },
-  detail: { type: String, default: '' } // Extra info (e.g., copied text snippet)
+  detail:    { type: String, default: '' }
 });
 
 const examSessionSchema = new mongoose.Schema({
-  student: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
-  },
-  exam: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Exam',
-    required: true
-  },
-  startTime: { type: Date, default: Date.now },
-  endTime: { type: Date },
-  violations: [violationSchema],
-  // answers[i] = index of selected option for question i (-1 = not answered)
-  answers: [{ type: Number, default: -1 }],
-  score: { type: Number, default: 0 },           // Exam score in percentage
-  credibilityScore: { type: Number, default: 100 }, // 0–100, AI generated
-  credibilityReport: { type: String, default: '' }, // AI narrative text
+  student:           { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  exam:              { type: mongoose.Schema.Types.ObjectId, ref: 'Exam', required: true },
+  startTime:         { type: Date, default: Date.now },
+  endTime:           { type: Date },
+  violations:        [violationSchema],
+  answers:           [{ type: Number, default: -1 }],
+  score:             { type: Number, default: 0   },
+  credibilityScore:  { type: Number, default: 100 },
+  credibilityReport: { type: String, default: ''  },
   status: {
     type: String,
     enum: ['in-progress', 'submitted'],
